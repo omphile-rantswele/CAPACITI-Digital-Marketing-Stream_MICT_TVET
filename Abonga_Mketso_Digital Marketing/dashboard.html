@@ -1,0 +1,144 @@
+<title>Ubuntu Naturals Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: banner, KPI scorecard table, two bar charts, source table, findings */
+:root{
+  --bg:#F6F5F0; --surface:#FFFFFF; --fg:#1F2A21; --muted:#5B665D; --line:#DDDDD3;
+  --accent:#2F6B3A; --accent-soft:#CFE3D2; --good:#1E6B34; --warn:#8A4B00; --warn-bg:#FBE9CF; --good-bg:#D9EEDD;
+  --sim:#7A2E0E; --sim-bg:#FBE3D8;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Space Grotesk",Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141A16; --surface:#1D251F; --fg:#E8EEE9; --muted:#A3AFA6; --line:#33403A;
+  --accent:#7FC08A; --accent-soft:#2B4A31; --good:#8FD19B; --warn:#F2B866; --warn-bg:#3F2F12; --good-bg:#1F3D27;
+  --sim:#FFB799; --sim-bg:#4A2514; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141A16; --surface:#1D251F; --fg:#E8EEE9; --muted:#A3AFA6; --line:#33403A;
+  --accent:#7FC08A; --accent-soft:#2B4A31; --good:#8FD19B; --warn:#F2B866; --warn-bg:#3F2F12; --good-bg:#1F3D27;
+  --sim:#FFB799; --sim-bg:#4A2514; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance}
+h1{font-size:28px}h2{font-size:19px}
+.sub{color:var(--muted);margin:4px 0 0}
+.sim{background:var(--sim-bg);color:var(--sim);border-radius:10px;padding:12px 16px;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.charts{display:flex;flex-wrap:wrap;gap:24px}
+.charts .panel{flex:1 1 420px}
+svg text{fill:var(--muted);font-size:12px;font-family:var(--font)}
+svg .bar{fill:var(--accent)}
+svg .bar:hover,svg .bar:focus{fill:var(--fg);outline:none}
+svg .grid{stroke:var(--line);stroke-width:1}
+#tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:13px;display:none;z-index:5}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.note{color:var(--muted);font-size:13px}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Ubuntu Naturals: Glow Naturally Dashboard</h1>
+    <p class="sub">7-day campaign, 7 to 13 December 2026. Benchmarks come from the project brief.</p>
+  </header>
+
+  <div class="sim" role="note">SIMULATED DATA. No live ad account or website traffic was available, so every result below is a realistic sample for demonstration. Replace it with actual figures from Meta Business Suite and Google Analytics 4 when they exist.</div>
+
+  <section class="panel" aria-labelledby="kpi">
+    <h2 id="kpi">KPI scorecard (simulated)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>KPI</th><th class="n">Target</th><th class="n">Simulated result</th><th>Status</th><th>Objective</th></tr></thead>
+      <tbody>
+        <tr><td>Social media reach</td><td class="n">3,000</td><td class="n">3,420</td><td><span class="pill good">&#10003; Met (+14%)</span></td><td>Awareness</td></tr>
+        <tr><td>Engagement rate</td><td class="n">5.0%</td><td class="n">4.3%</td><td><span class="pill warn">&#9660; Below (-0.7 pts)</span></td><td>Engagement</td></tr>
+        <tr><td>Landing page visits</td><td class="n">200</td><td class="n">214</td><td><span class="pill good">&#10003; Met (+7%)</span></td><td>Traffic</td></tr>
+        <tr><td>Link click-through rate</td><td class="n">2.0%</td><td class="n">1.7%</td><td><span class="pill warn">&#9660; Below (-0.3 pts)</span></td><td>Traffic</td></tr>
+        <tr><td>Leads generated</td><td class="n">20</td><td class="n">17</td><td><span class="pill warn">&#9660; Below (-3)</span></td><td>Conversion</td></tr>
+        <tr><td>Content production</td><td class="n">5 posts + 1 video</td><td class="n">5 posts + 1 video</td><td><span class="pill good">&#10003; Met</span></td><td>Consistency</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Derived: 214 visits from about 12,600 ad impressions = 1.7% click-through. 17 leads from 214 visits = 7.9% conversion. R700 spend = about R3.27 per visit and R41 per lead (simulated).</p>
+  </section>
+
+  <div class="charts">
+    <section class="panel" aria-labelledby="c1">
+      <h2 id="c1">Landing page visits per day</h2>
+      <svg id="visits" viewBox="0 0 480 240" role="img" aria-label="Bar chart of simulated daily landing page visits, peaking at 41 on day 3"></svg>
+      <p class="note">Simulated. Total 214. Day 3 peak matches the promo video launch.</p>
+    </section>
+    <section class="panel" aria-labelledby="c2">
+      <h2 id="c2">Leads per day</h2>
+      <svg id="leads" viewBox="0 0 480 240" role="img" aria-label="Bar chart of simulated daily leads, peaking at 5 on day 6"></svg>
+      <p class="note">Simulated. Total 17. Day 6 peak matches the welcome offer post.</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="src">
+    <h2 id="src">Where visits came from (simulated)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Source</th><th class="n">Visits</th><th class="n">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Instagram ads</td><td class="n">118</td><td class="n">55%</td></tr>
+        <tr><td>Facebook ads</td><td class="n">62</td><td class="n">29%</td></tr>
+        <tr><td>Organic link in bio</td><td class="n">22</td><td class="n">10%</td></tr>
+        <tr><td>Search and direct</td><td class="n">12</td><td class="n">6%</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="find">
+    <h2 id="find">Findings and recommendations</h2>
+    <ul>
+      <li><strong>Reach and traffic beat target.</strong> Paid Instagram video did most of the work, so keep the budget weighted there.</li>
+      <li><strong>Click-through is below 2%.</strong> Test a stronger first line and a clearer product close-up in the ad, and compare the two creatives after two days.</li>
+      <li><strong>Engagement is 0.7 points short.</strong> Add a question or poll to each caption, and reply to every comment within 24 hours.</li>
+      <li><strong>Leads are 3 short of 20.</strong> Visits convert at 7.9% against the 10% needed. Shorten the form to email only and place the 10% offer above the fold.</li>
+      <li><strong>Next step:</strong> run the real campaign, replace this sample data with actual figures, and check Search Console after two weeks.</li>
+    </ul>
+  </section>
+  <p class="note">Tools to connect for real data: Meta Business Suite, Meta Ads Manager, Google Analytics 4, Google Search Console.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+(function(){
+  var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var tip=document.getElementById("tip");
+  function chart(id,vals,max,label){
+    var svg=document.getElementById(id),W=480,H=240,L=36,B=28,T=12,R=8,pw=W-L-R,ph=H-T-B,out="";
+    var steps=4;
+    for(var i=0;i<=steps;i++){
+      var v=max/steps*i,y=T+ph-(v/max)*ph;
+      out+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>';
+      out+='<text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>';
+    }
+    var bw=pw/vals.length;
+    vals.forEach(function(v,i){
+      var h=(v/max)*ph,x=L+i*bw+bw*0.18,w=bw*0.64,y=T+ph-h;
+      out+='<rect class="bar" tabindex="0" data-t="'+days[i]+': '+v+' '+label+' (simulated)" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4"/>';
+      out+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+days[i]+'</text>';
+      out+='<text x="'+(x+w/2)+'" y="'+(y-4)+'" text-anchor="middle" style="fill:var(--fg)">'+v+'</text>';
+    });
+    svg.innerHTML=out;
+    svg.querySelectorAll(".bar").forEach(function(b){
+      function show(e){tip.textContent=b.getAttribute("data-t");tip.style.display="block";
+        var r=b.getBoundingClientRect();tip.style.left=Math.max(8,r.left+r.width/2-tip.offsetWidth/2)+"px";tip.style.top=(r.top-tip.offsetHeight-8)+"px";}
+      b.addEventListener("mouseenter",show);b.addEventListener("focus",show);
+      b.addEventListener("mouseleave",function(){tip.style.display="none"});
+      b.addEventListener("blur",function(){tip.style.display="none"});
+    });
+  }
+  chart("visits",[24,27,41,29,33,38,22],50,"visits");
+  chart("leads",[1,1,3,2,3,5,2],6,"leads");
+})();
+</script>
